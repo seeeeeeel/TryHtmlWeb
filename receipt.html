@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Receipt - Registrar Kiosk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .receipt-box {
+      background: white;
+      border: 2px solid #dee2e6;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .receipt-header h2 {
+      color: #012f20;
+      font-weight: bold;
+    }
+
+    .receipt-info p {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-print {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #ffc107;
+      color: #012f20;
+      font-weight: bold;
+      padding: 15px 25px;
+      border-radius: 50px;
+      border: none;
+      box-shadow: 0 0 10px #ffc107;
+      transition: all 0.3s ease;
+    }
+
+    .btn-print:hover {
+      box-shadow: 0 0 15px #ffc107;
+      transform: scale(1.05);
+    }
+
+    @media print {
+      .btn-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="receipt-box">
+    <div class="receipt-header">
+      <h2>Document Request Receipt</h2>
+      <p>Date: <span id="currentDate"></span></p>
+    </div>
+    <div class="receipt-info">
+      <p><strong>Full Name:</strong> <span id="receiptName">Juan Dela Cruz</span></p>
+      <p><strong>Student Number:</strong> <span id="receiptStudentNo">23 - 12345</span></p>
+      <p><strong>Institute:</strong> <span id="receiptInstitute">Institute of Computer Engineering</span></p>
+      <p><strong>Requested Document:</strong> <span id="receiptDocument">Transcript of Records</span></p>
+    </div>
+    <p class="mt-4 text-center text-muted">Please present this receipt at the registrar's office to claim your document.</p>
+  </div>
+
+  <button class="btn-print" onclick="window.print()">🖨️ Print to Proceed</button>
+
+  <script>
+    // Load saved info from sessionStorage (make sure the form page stored these values!)
+    document.getElementById('receiptName').textContent = sessionStorage.setItem('fullName', fullName);
+    document.getElementById('receiptStudentNo').textContent = sessionStorage.setItem('studentNumber', studentNumber);
+    document.getElementById('receiptInstitute').textContent = sessionStorage.setItem('institute', institute);
+    document.getElementById('receiptDocument').textContent = sessionStorage.getItem('selectedDocument') || 'Transcript of Records';
+
+    // Insert current date
+    const today = new Date();
+    document.getElementById('currentDate').textContent = today.toLocaleDateString();
+  </script>
+
+</body>
+</html>

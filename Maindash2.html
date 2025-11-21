@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Select Document - Registrar Kiosk</title>
+
+  <!-- Bootstrap CSS and Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h2>Select the Document You Want to Request</h2>
+
+  <div class="doc-list">
+    <div class="doc-option" data-doc="Transcript of Records" tabindex="0">
+      <i class="bi bi-journal-text doc-icon"></i>
+      <span class="doc-title">Transcript of Records</span>
+    </div>
+    <div class="doc-option" data-doc="Certificate of Enrollment" tabindex="0">
+      <i class="bi bi-file-earmark-check doc-icon"></i>
+      <span class="doc-title">Certificate of Enrollment</span>
+    </div>
+    <div class="doc-option" data-doc="Good Moral Certificate" tabindex="0">
+      <i class="bi bi-person-check doc-icon"></i>
+      <span class="doc-title">Good Moral Certificate</span>
+    </div>
+    <div class="doc-option" data-doc="Diploma" tabindex="0">
+      <i class="bi bi-mortarboard doc-icon"></i>
+      <span class="doc-title">Diploma</span>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <a href="Maindash.html" class="btn-back btn-common">&larr;Back</a>
+    <button id="nextBtn" class="btn-next btn-common" disabled>Next&rarr;</button>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+<script type="text/javascript">
+const options = document.querySelectorAll('.doc-option');
+const nextBtn = document.getElementById('nextBtn');
+let selectedDoc = null;
+
+options.forEach(option => {
+  option.addEventListener('click', () => {
+    selectOption(option);
+  });
+  option.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      selectOption(option);
+    }
+  });
+});
+
+function selectOption(option) {
+  if (selectedDoc) {
+    selectedDoc.classList.remove('selected');
+  }
+  option.classList.add('selected');
+  selectedDoc = option;
+  nextBtn.disabled = false;
+  nextBtn.classList.add('enabled');
+}
+
+ nextBtn.addEventListener('click', () => {
+      if (!selectedDoc) return;
+      const docName = selectedDoc.getAttribute('data-doc');
+      sessionStorage.setItem('selectedDocument', docName);
+      window.location.href = 'TORnum.html'; // Redirect to your form page
+});
+</script>

@@ -1,0 +1,328 @@
+/* Reset & Core */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #014421;
+  color: #fff;
+}
+
+/* Card */
+.card {
+  background-color: #012f20;
+  padding: 2rem; /* reduced from 2.5rem */
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  max-width: 360px; /* slightly smaller */
+  width: 100%;
+  animation: fadeIn 0.8s ease-in-out;
+  position: relative;
+  color: white;
+}
+
+/* Logo */
+.logo-wrapper {
+  height: 180px; /* was 200px */
+  position: relative;
+}
+
+.logo {
+  width: 170px; /* slightly smaller */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Typography */
+h1 {
+  font-size: 1.5rem; /* reduced */
+  margin-top: 1.2rem;
+}
+
+p {
+  font-size: 0.95rem; /* reduced */
+  margin-bottom: 1.2rem;
+}
+
+/* Inputs */
+input {
+  display: block;
+  padding: 8px;
+  font-size: 0.95rem;
+  width: 80%;
+  margin: 8px auto;
+  border-radius: 6px;
+  border: none;
+}
+
+/* Buttons */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.7rem; /* smaller padding */
+  font-size: 0.95rem; /* reduced */
+  border-radius: 7px;
+  margin: 0.4rem 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInButton 0.6s ease forwards;
+  opacity: 0;
+}
+
+.btn-yellow {
+  background-color: #ffc107;
+  color: #000;
+  border: none;
+  animation-delay: 0.3s;
+}
+
+.btn-white {
+  background-color: #fff;
+  color: #000;
+  border: none;
+  animation-delay: 0.45s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* ADD THIS: Glow effect on hover */
+.btn-yellow:hover,
+.btn-white:hover {
+  box-shadow: 0 0 15px 6px rgba(255, 193, 7, 0.8);
+}
+
+/* Footer */
+.footer {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  padding: 8px 1rem;
+  font-size: 0.8rem;
+  background: rgba(1, 68, 33, 0.8);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.footer a {
+  color: #ffffff !important; /* White by default */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #ffdd00 !important; /* Yellow only on hover */
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInButton {
+  to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.2rem;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* Match modal to main login card style */
+#developerModal .modal-content {
+  background-color: #012f20;      /* same dark green as main card */
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* nice shadow */
+}
+
+#developerModal .modal-header {
+  border-bottom: 1px solid #ffc107;
+  background-color: transparent;
+  padding-bottom: 0.5rem;
+}
+
+#developerModal .modal-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+}
+
+#developerModal .btn-close {
+  filter: invert(1);
+}
+
+#developerModal .form-label {
+  color: #ffdd00; /* Same yellow highlight as theme */
+}
+
+#developerModal .form-control {
+  background-color: white;
+  color: black;
+  border-radius: 6px;
+  padding: 0.6rem;
+  border: none;
+  font-size: 0.95rem;
+}
+
+#developerModal .btn {
+  background-color: #ffc107;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 7px;
+  padding: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+#developerModal .btn:hover {
+  transform: scale(1.05);
+  background-color: #e6b800;
+}
+body {
+  background-color: #012f20;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  color: #ffc107;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.doc-list {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.doc-option {
+  background-color: #034d35;
+  border-radius: 15px;
+  padding: 18px 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  border: 2px solid transparent;
+}
+
+.doc-option:hover {
+  background-color: #047a4f;
+  box-shadow: 0 0 20px #ffc107;
+  transform: translateY(-4px);
+}
+
+.doc-option.selected {
+  border-color: #ffc107;
+  background-color: #065934;
+  box-shadow: 0 0 30px #ffc107;
+  transform: translateY(-6px);
+}
+
+.doc-icon {
+  font-size: 2.7rem;
+  color: #ffc107;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.doc-option.selected .doc-icon {
+  transform: scale(1.2);
+}
+
+.doc-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-grow: 1;
+  color: #ffd966;
+}
+
+.btn-row {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-common {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  width: 48%;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.btn-next {
+  background-color: #ffc107;
+  color: black;
+  border: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-next.enabled {
+  opacity: 1;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ffc107;
+}
+
+.btn-back {
+  background-color: transparent;
+  border: 2px solid #ffc107;
+  color: #ffc107;
+  text-decoration: none !important;
+}
+
+.btn-back:hover {
+  background-color: #ffc107;
+  color: #012f20;
+  box-shadow: 0 0 12px #ffc107;
+  transform: scale(1.05);
+}
